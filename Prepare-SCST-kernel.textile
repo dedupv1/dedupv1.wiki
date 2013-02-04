@@ -1,0 +1,16 @@
+bc. # Following https://wiki.ubuntu.com/KernelTeam/GitKernelBuild
+sudo apt-get install git-core kernel-package fakeroot build-essential libncurses5-dev
+git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+cd linux
+git reset --hard v3.5
+export DEDUPV1_SRC=$HOME/dedupv1/
+export SCST_SRC=$DEDUPV1_SRC/thirdparty/scst/
+patch -p 1 < $SCST_SRC/scst/kernel/scst_exec_req_fifo-3.5.patch 
+patch -p 1 < $SCST_SRC/iscsi-scst/kernel/patches/put_page_callback-3.5.patch
+make oldconfig
+make-kpkg clean
+CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-scst kernel_image kernel_headers
+cd ..
+sudo dpkg -i linux-image-3.5.0-scst+_3.5.0-scst+-10.00.Custom_amd64.deb
+sudo dpkg -i linux-headers-3.5.0-scst+_3.5.0-scst+-10.00.Custom_amd64.deb
+sudo reboot
