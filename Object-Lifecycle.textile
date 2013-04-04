@@ -1,0 +1,38 @@
+h1. Object lifecycle
+
+Most long-living objects follow the same object lifecycle protocol that makes the usage and development of these objects easier. The following stages are later described in more detail:
+
+ * Init
+ * Start
+ * Run
+ * Stop
+ * Close
+
+h2. Init
+
+Directly after the creation of an lifecycle object, the Init method should be called if available. As noted in the code style, only simple assignments should be done in the Constructor. Everything that can fail should be done in an Init method.
+
+Every configuration using the method SetOption should be done after the Init call and before the start stage.
+
+Valid transitions are to "Close", "Start", and "Stop". If the Init method fails, the transitions to Start and Run are not valid.
+
+h2. Start
+
+Valid transitions are to "Run", "Stop", and "Close". If the Start() method fails, the transition to Run is not valid.
+
+h2. Run
+
+The "Run" method marks the transition of the start stage to the running stage. In the Run method usually all threads are started.
+Valid transitions are to "Stop" and "Close"
+
+h2. Stop
+
+The "Stop" method usually marks the transition from running stage to stopped state. However, Stop can also be called from stages before running. During the Stop method, usually all threads started by an object and its child objects are stopped (joined).
+
+Also, a close look at the transitions reveal that the Stop stage is optional and the Close method should also stop all threads.
+
+The only valid transition is to "Close".
+
+h2. Close
+
+Note. Currently the system is inconsistent with regards if a object deletes its own memory at the end of Close via <pre>delete this</pre>. It is generally considered bad style, e.g. because it is not possible to use such objects on the stack or as value members of other cases. However, most of the system still does this.

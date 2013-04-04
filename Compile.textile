@@ -1,0 +1,39 @@
+h1. Compile
+
+dedupv1 uses the "scons":http://www.scons.org build system.
+
+h2. Targets
+
+ * @scons@: Compiles all default targets. The default targets include everything but the unit test
+ * @scons all@: Compiles all targets
+ * @scons test@: Compiles all test targets
+
+h2. Parameters
+
+ * @--release@: Compiles die target in release mode. The release mode used gcc optimizations, removes some debugging only code, and
+   removes all TRACE logging.
+ * @--force_syslog@: Uses the syslog logging facility instead of log4cxx. Release versions should usually use syslog because log4cxx is known to crash in some situations.
+ * @--no_test@: Avoids compiling unit tests
+ * @--no-distcc@: The dedupv1 build system tries to use distributed builds using "distcc":http://distcc.org when available. If distcc is not available (distcc is not installed or no remote distcc servers could be found), a local compiler is used. If this flag is set, distcc is not used even when it is available.
+ * @--no-ccache@: The dedupv1 build system tries to use ccache to avoid redundant compiles. If the flag is set, the use of ccache is avoided even when ccache is available
+ * @--perftools-profile@: Active profiling support using "Google performance tools":http://perftools.googlecode.com. See [[Profiling]] for more information.
+ * @--gnu-profile@: Active profiling support using GNU tools. See [[Profiling]] for more information.
+ * @--coverage@: Compile the targets with coverage support using lcov and gcov.
+ * @--fault-inject@: Compiles the target with fault injection support. See [[Fault Injection]] for more information.
+ * @--no-tc-malloc@: If available, dedupv1 used the tcmalloc implementation that is part of the "Google performance tools":http://perftools.googlecode.com. If this flag is set, tcmalloc is not used. For more information about tcmalloc see its "documentation":http://goog-perftools.sourceforge.net/doc/tcmalloc.html
+ * @--no-tbb-malloc@: If available and if tcmalloc is not available or disabled, dedupv1 uses the improved allocator from Intel tbb library. If this flag is set, tbb's malloc implementation is not used. Then the normal glibc malloc is used.
+ * @--research@: If the research flag is used, dedupv1 is compiles including research prototype code that includes code that should not be executed in production as it is not nearly tested and code that we know of that it is patented.
+ * @--default_config=FILENAMLE@: Changes the default configuration file for dedupv1
+
+h2. FAQ
+
+ * *Question:* The build fails with a message similar too:
+```text
+scons: *** [build/release/dedupv1_read/dedupv1_core_obj/container_cache_filter.o] Source
+`build/release/dedupv1_read/dedupv1_core_obj/container_cache_filter.cc' not found, needed by target
+`build/release/dedupv1_read/dedupv1_core_obj/container_cache_filter.o'.
+```
+  What does it mean?
+  *Answer:* This is a strange effect of the build system scons. When scons had compiled a file before, but the file has been deleted. The compilation fails with such a message. There are two ways to overcome this: 
+  a) Repeat the build until these message are gone (they occur once per file/target combination). 
+  b) Repeat the same build (including the same targets and parameters) with the -c suffix to clean to workspace. The next build will than compile as usual.

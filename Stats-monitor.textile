@@ -1,0 +1,103 @@
+The monitor <code>stats</code> reports information about the system.
+
+In the example below the most important values are commented. Values that are marked with a [p] are persistent, that means that the stay after a restart of the system. Persistent values are usually difficult, especially if there must be collected only for the statistics.
+
+<pre><code>{
+    "dedupv1": {
+        "base dedup system": {
+            "active requests": "22", # number of requests that are currently processed concurrently
+            "block index": {
+                "auxiliary index": {
+                    "items": "138",  # number of block index entries in the in-memory index
+                    "size": "4.12306MB" # size
+                }, 
+                "imported container count": "0",  
+                "index": {
+                    "items": "0", # Number of entries in the on-disk index [p] 
+                    "size": "52.0029MB" # size of the on-disk index [p] 
+                }, 
+                "index reads": "276", 
+                "index real writes": "213", 
+                "index writes": "213", 
+                "ready map size": "7", 
+                "volatile block store": {
+                    "block count": "38", 
+                    "container count": "4"
+                }
+            }, 
+            "block locks": {
+                "block count": "1024", 
+                "held count": "38"
+            }, 
+            "chunk index": {
+                "auxiliary index": {
+                    "items": "3967", # number of chunks in the in-memory auxiliary index [p] 
+                    "size": "16.2659MB" # size of the in-memory index [p] 
+                }, 
+                "imported container count": "0", 
+                "index": {
+                    "item count": "0", # number of entries in the on-disk index [p] 
+                    "size": "1GB" # [p] 
+                }
+            }, 
+            "chunk resources": {
+                "current acquired count": "326", 
+                "max": "65536"
+            }, 
+            "chunk store": {
+                "storage": {
+                    "committed container": "8", # number of comitted containers
+                    "data size ": "32MB", # size of all containers on disk [p] 
+                    "gc": {
+                        "merge candidate count": "0" [p] 
+                    }, 
+                    "last committed container id": "8",  [p] 
+                    "last given container id": "12",  [p] 
+                    "meta data": {
+                        "items": "8", [p] 
+                        "size": "1.00458MB" [p] 
+                    }, 
+                    "readed container": "1", 
+                    "readed container cache hits": "0"
+                }, 
+                "storage reads": "82.4439MB", # size of the readed data size program start der gelesen Daten seit Programmstart
+                "storage real writes": "36.8974MB", # size of the real written data since program start
+                "storage writes": "36.8974MB" # size of the logically written data
+            }, 
+            "content storage": {
+                "chunking": {
+                    "chunks": "4293", 
+                    "forced chunks (close)": "76", 
+                    "forced chunks (size)": "102"
+                }, 
+                "read size": "556KB", # Size of readed data
+                "reads": "25", # number of read requests
+                "write size": "37MB", # size of the logically written data
+                "writes": "231" # number of the write requests
+            }, 
+            "currently processed requests": "20", 
+            "filter chain": {
+                "chunk index filter": {
+                    "miss": "3989", 
+                    "reads": "3998", 
+                    "strong": "0", 
+                    "writes": "3967"
+                }
+            }, 
+            "gc": {
+                "gc candidate count": "0"
+            }, 
+            "log": {
+                "log data": {
+                    "items": "267", 
+                    "limit id": "4,186,126", 
+                    "limit size": "4G", 
+                    "maximal id": "266", 
+                    "size": "515.254KB"
+                }, 
+                "log id": "267", 
+                "replay id": "0"
+            }
+        }
+    }
+}</code></pre>

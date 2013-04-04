@@ -1,0 +1,13 @@
+h1. Bug reporting
+
+What should be done if an error or some strange/wrong behavior has been observed:
+
+ * Run dedupv1_report to create a report file
+ * Report the version of dedupv1d. Examples
+@dedupv1d-rev: 9079c12969dcd0b5e636c211f3171abff072a092@
+@dedupv1d-rev-date: 2011-04-16@
+   (Personally, I do not like the tagging as we use it right now, because they do not uniquely specify a version. A single version has usually multiple tags)
+ * Look into the log file to see which kind of message has been reported. Is the message familiar from previous issues?
+ * Describe what has been done while the error occurred
+ * Is it possible to reproduce the problem?
+ * Is there an open issue that matches to the behavior and message seen in the log?

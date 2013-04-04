@@ -1,0 +1,39 @@
+The monitor <code>volume</code> returns informations about the currently configured volumes of the system.
+
+A call without parameters simply returns a list of all volumes:
+
+pre. {
+    "0": {
+        "groups": [
+            {
+                "lun": "0", 
+                "name": "Default"
+            }
+        ], 
+        "name": "dedupv1", 
+        "sessions": "1", 
+        "size": "1G"
+    }
+}
+
+With a call similar to <code>op=attach&id=4&group=Default:1&device-name=dedupv1-4-test&logical-size=1G</code> a new
+volume can be attached:
+
+pre. {
+    "4": {
+        "groups": [
+            {
+                "lun": "1", 
+                "name": "Default"
+            }
+        ], 
+        "name": "dedupv1-4-test", 
+        "sessions": "0", 
+        "size": "1G"
+    }
+}
+
+With a monitor call <code>op=detach&id=4</code> a volume can be detached
+<pre><code>{}</code></pre>
+
+TODO Describe the <code>addtogroup</code>, <code>rmfromgroup</code> and other monitor calls

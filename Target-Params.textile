@@ -1,0 +1,47 @@
+h1. Target Parameters
+
+h2. SCST-own parameters
+
+ * QueuedCommands
+
+   Defines maximum number of commands queued to any session of this target. Default is 32 commands.
+   (from iscsi-scst/README)
+
+ * RspTimeout
+
+   Defines the maximum time in seconds a command can wait for
+   response from initiator, otherwise the corresponding connection will
+   be closed. A stalled connection will be closed in time
+   between RspTimeout and 2*RspTimeout. Default is 30 seconds.
+   (from iscsi-scst/README)
+
+ * NopInInterval
+
+   Defines interval between NOP-In requests, which the
+   target will send on idle connections to check if the initiator is
+   still alive. If there is no NOP-Out reply from the initiator in
+   RspTimeout time, the corresponding connection will be closed. Default
+   is 30 seconds. If it's set to 0, then NOP-In requests are disabled.
+   (from iscsi-scst/README)
+
+ * MaxSessions
+
+h2. iSCSI-spec parameter
+
+ * MaxConnections		
+ * InitialR2T	
+ * ImmediateData	
+ * MaxRecvDataSegmentLength
+ * MaxXmitDataSegmentLength
+ * MaxBurstLength	
+ * FirstBurstLength
+ * DefaultTime2Wait
+ * DefaultTime2Retain
+ * MaxOutstandingR2T
+ * DataPDUInOrder	
+ * DataSequenceInOrde
+ * ErrorRecoveryLevel	
+ * HeaderDigest	
+ * DataDigest	
+
+The iSCSI standard parameters are documented at http://tools.ietf.org/html/rfc3720#page-187

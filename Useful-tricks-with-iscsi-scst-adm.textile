@@ -1,0 +1,6 @@
+
+iscsi-scst-adm is the tool to communicate with the iSCSI target daemon of SCST.
+dedupv1_adm and the other utilities communicate using that tool. It is also useful for testing and debugging purposes:
+
+The command shows the configuration of the given target: 
+<code>iscsi-scst-adm --op show --tid=2</code>

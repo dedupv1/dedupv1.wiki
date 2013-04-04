@@ -1,0 +1,11 @@
+The monitor <code>status</code> returns the current system state.
+
+<pre><code>{
+    "state": "ok"
+}</code></pre>
+
+Other legal state values are: <code>init</code>, <code>started</code>, <code>ok</code>, <code>shutting down</code>, <code>unknown state</code> (the last should never occur)
+
+The monitor call <code>status?change-state=stop</code> the system can be told to shut down. The monitor call <code>status?change-state=fast-stop</code> the system can be told to shut down using the fast shutdown mode.
+
+In the fast shutdown mode, the contents of the auxiliary block and chunk index is not written to disk and the system is left marked as dirty.

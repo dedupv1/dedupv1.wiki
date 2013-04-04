@@ -1,0 +1,15 @@
+as root:
+
+bc.     apt-get update && apt-get install xrdp subversion
+    svn co svn://server1.xrdp.org/srv/svn/repos/main/x11rdp_xorg71
+    cd x11rdp_xorg71
+    sh buildx.sh /usr
+    /etc/init.d/xrdp restart
+
+as user:
+
+bc.     touch ~/.Xauthority
+    chmod 600 ~/.Xauthority
+    log in with module "sesman-X11rdp"
+
+

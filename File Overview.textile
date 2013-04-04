@@ -1,0 +1,166 @@
+h1. File Overview
+
+This page gives a small overview of all types of files used by the dedupv1 system.
+I describe the function of the type of files, its performance impact and also what happens if the file
+is destroyed/lost, e.g. by manual intervention, a disk data loss, or a bug in the system.
+
+A crash in the system should not cause a loss of committed data. It is important to know that data is committable, e.g. after the container of a chunk is filled or if the container timeouted.
+
+h2. Chunk Index
+
+The chunk index stores an index that maps from the chunk fingerprint to
+chunk data including the container address and the usage count.
+
+The chunk index has a severe performance impact and is therefore often stored on SSD.
+If the chunk index is lost, it can be restored using the dedupv1_restorer if the block index, the container storage, and the operations log is available. the restore procedure includes a sequential run over all storage files and a sequential run over the block index.
+
+All entries in the chunk index are protected with checksums on two levels: At the index page level and at the item level.
+
+The chunk index depends on the log replay during normal use and after crashes, as the chunk index is informed about commitable chunks via the log replay system.
+
+h2. Block Index
+
+The block index stored an index that maps from an block id to the block mapping. A block mapping is a data structure that denotes out of which chunks a logical block is formed.
+
+The block index is therefore often stored on SSDs, but it might also be possible to store it on a RAID. This should be be evaluated.
+
+All entries of the block index are protected with checksums at the item level.
+
+If the block index is lost, it is not possible to reconstruct the mapping from other files.
+We are working an a block index backup function that writes a consistent view of the block index to another location.
+
+h2. Storage
+
+h3. Container Storage File
+
+The container storage stores the deduplicated chunk data.
+The container storage files are very large and are therefore stored on a RAID system.
+
+Container storage files are protected with checksums on two levels: Each container has an CRC32 value for all its data and each item is validated on reads by calculating its fingerprint.
+
+If the container storage is lost, the data of the chunks is no longer available.
+
+h3. Container Metadata Index
+
+The container metadata index stored data about the container ids and its current state and
+the location in the container storage files. The container metadata index is usually stored besides the container storage files on a RAID.
+
+All entries of the container metadata index are protected with checksums at the item level.
+
+If the container storage metadata is lost, its data can be restored using the data of
+the container storage files if we do the following changed:
+
+ * We add a version counter to the container file so that we have a total ordering of
+   the container merges.
+ * We implement such a restorer utility. The tool would require a sequential run over all container storage files.
+
+The container metadata index depends on the log replay in cases of crashes.
+
+h3. Container GC Index
+
+The container gc index stored data about containers that have a low fill rate and might therefore
+be merged so that the storage can be freed. The container gc index is usually stored besides the container storage files on a RAID.
+
+All entries of the container gc index are protected with checksums at the item level.
+
+If the container storage metadata is lost, its data can be restored using the data of
+the container storage files if we implement such a restorer utility. The tool would require a sequential run over all container storage files. It might not be critical to restore the container gc index as - while inconsistent - a new empty container gc index would not lead to a data loss. It would result in leaked containers.
+
+The container gc index does not depend on a log replay. However, future version might as this might improve performance.
+
+h3. Container Allocation Index
+
+The container allocation index stores the bitmap of all possible container areas in the container storage files. The data is usually held in memory and only occasionally flushed to disk.
+
+All entries of the container allocation index are protected with checksums at the item level.
+
+If the container allocation index is lost, its data can be restored using the data of
+the container storage files if we do the following changed:
+
+ * We add a version counter to the container file so that we have a total ordering of
+   the container merges.
+ * We implement such a restorer utility.  The tool would require a sequential run over all container storage files.
+
+The allocation index depends on the log replay in cases of crashes.
+
+h2. GC
+
+The gc is used to detect which chunks are not used anymore. This is done by observing the background or crash log replay and updating the chunk index.
+
+The gc index stored all so called gc candidates, which are chunks that might be un-used but must be rechecked at a later time.
+
+All entries of the gc candidate index are protected with checksums at the item level.
+
+If the gc index is lost, the data might be restored by a run of the chunk index. We would have to implement such a restorer utility. It might not be critical to restore the gc candidate index as - while inconsistent - this "only" leads to storage leaks and not to a data loss iff all existing chunks are marked as un-deletable because the usage count might be incorrect. Such existing chunk can never be deleted from the system. This could be implemented using some kind of gc epoch numbers and only usage counts with the current gc epoch number are processed.
+
+The gc depends on the log replay in normal situations and in cases of crashes.
+
+h2. Log
+
+The log is a shared operations log that is used for two purposes: To recover from system crashes and to delay write operations.
+
+All entries of the log are protected by checksums. 
+
+If the dedupv1 system crashes, a replay of the operations log ensures a consistent state, meaning especially, but not limited to this, that no block references a chunk that is not stored in the chunk index and that no chunk index entry references container storage data that has not been written to disk. The log also helps to delay may write operations so that the amount of IO operations in the critical path is minimized because the log assures that the delayed operations can be recovered either in case of an crash and because the system can process logged operations during a background log replay, e.g. the garbage collection must not update its state inline.
+
+If the operations log is lost, it is not possible to replay the log and it is not possible to bring the system back into a consistent state via a log replay. Some important considerations are:
+  
+ * The chunk index might or might not have imported committed containers. The chunk index has in consistent usage count values as the gc is not able to replay the log. The chunk index can be recovered via the block index and container storage.
+ * The block index might or might not have imported ready blocks. Each block is in-it-self still consistent and accessable, but not up-to-date.
+
+
+h2. Other
+
+h3. Lock file
+
+The lock file prevents that to two daemons run at the same time.
+
+If the lock file is lost, the worst thing is that two daemons run at the same time. The second daemon at the lasted would run into an fatal error when it tries to start the monitor http port.
+
+h3. Dirty file
+
+The dirty file stored the lasted configuration and other data about the state.
+
+If the dirty file is lost, we can assume that the system is dirty and simply access the next configuration. 
+
+h3. Volume Info
+
+The volume info stored which volumes are configured.
+
+If the volume info file is lost, the informations about the configured volumes are not recoverable by other means.
+
+h3. Target Info
+
+The targets info stored which targets are configured.
+
+If the targets info file is lost, the informations about the configured targets are not recoverable by other means.
+
+h3. Group Info
+
+The group info stored which groups are configured.
+
+If the group info file is lost, the informations about the configured groups are not recoverable by other means.
+
+h4. User Info
+
+The user info stored which groups are configured.
+
+If the user info file is lost, the informations about the configured users are not recoverable by other means.
+
+h4. Stats
+
+The stats file contains the data about the latest version of the persistent statistics.
+
+If the stats file is lost, these statistics are lost. This not convenient, but would not lead to a data loss.
+
+h4. Info
+
+The info file stores the current persistent state of various components of the system.
+
+If the info file is lost, most informations can be automatically configured. However:
+
+ * Most clients of the info system are not prepared to deal without these information if the system is not started in
+   create mode even if they could
+ * The information about the highest given container id is lost. If the log still contains committed containers this is not
+   a problem. The container storage is able to recover the data from there. If the log is empty, the container is not be recovered
+   at the moment. With a recovery tool it might be recoverable by a full search on the meta data index.

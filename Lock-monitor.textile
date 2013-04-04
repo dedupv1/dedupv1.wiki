@@ -1,0 +1,61 @@
+The <code>lock</code> monitor reports information about the lock usage and lock contention of the system.
+This includes information which locks are used how often and how often the locks are busy. These informations are important for performance optimizations.
+
+Example:
+<pre><code>
+{
+    "block index": {
+        "auxiliary index": "", 
+        "index": "", 
+        "ready map busy": "0", 
+        "ready map free": "393", 
+        "volatile block store": {
+            "lock busy": "0", 
+            "lock free": "413"
+        }
+    }, 
+    "block locks": {
+        "read busy": "0", 
+        "read free": "36", 
+        "write busy": "68", 
+        "write free": "324"
+    }, 
+    "chunk index": {
+        "auxiliary index": "", 
+        "index": {
+            "lock busy": "1", 
+            "lock free": "6831"
+        }, 
+        "lock busy": "0", 
+        "lock free": "20"
+    }, 
+    "chunk store": {
+        "container lock busy": "0", 
+        "container lock free": "0", 
+        "file lock busy": "3", 
+        "file lock free": "24", 
+        "gc": null, 
+        "global lock busy": "0", 
+        "global lock free": "15", 
+        "handover lock busy": "3", 
+        "handover lock free": "17", 
+        "meta data": "", 
+        "read cache lock busy": "0", 
+        "read cache lock free": "15", 
+        "write container lock busy": "123", 
+        "write container lock free": "33144"
+    }, 
+    "content storage": "", 
+    "filter chain": {
+        "chunk index filter": ""
+    }, 
+    "gc": null, 
+    "log": {
+        "lock busy": "0", 
+        "lock free": "1110", 
+        "log data": ""
+    }, 
+    "system lock busy": "0", 
+    "system lock free": "173"
+}
+</code></pre>

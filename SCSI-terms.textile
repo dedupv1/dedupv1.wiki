@@ -1,0 +1,13 @@
+h1. SCSI Terminology
+
+ * LUN
+   Logical Unit Number
+   [[Link|http://en.wikipedia.org/wiki/Logical_Unit_Number]]
+
+ * LUN Masking
+   [[Link|http://en.wikipedia.org/wiki/LUN_Masking]]
+ 
+ * IQN
+   iSCSI Qualified Name
+   [[Link|http://tools.ietf.org/html/rfc3720#page-29]]
+

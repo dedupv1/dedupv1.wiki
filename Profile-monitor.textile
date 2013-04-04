@@ -1,0 +1,65 @@
+The monitor <code>profile</code> reports profile information. Especially it reports now much time is spent into which component of the system. These informations are important for performance optimizations.
+
+<pre><code>{
+    "base dedup system": "228,705ms", 
+    "block index": {
+        "auxiliary index": {
+            "index": "194ms"
+        }, 
+        "block index read": "204ms", 
+        "block index write": "874ms", 
+        "index": {
+            "index": "3ms"
+        }, 
+        "replay time": "538,976,574ms"
+    }, 
+    "block locks": "16448ms", 
+    "chunk index": {
+        "auxiliary index": {
+            "index": "12685ms"
+        }, 
+        "chunk index": "91980ms", 
+        "import time": "4ms", 
+        "index": {
+            "delete time": "0", 
+            "disk time": "58248", 
+            "lookup time": "58324", 
+            "update time": "0"
+        }, 
+        "lookup time": "71029ms", 
+        "replay time": "0ms", 
+        "update time": "20951ms"
+    }, 
+    "chunk store": {
+        "chunk store": "14495ms", 
+        "storage": {
+            "add time": "1521ms", 
+            "commit time": "693ms", 
+            "delete time": "0ms", 
+            "gc": null, 
+            "meta data": {
+                "index": "14ms"
+            }, 
+            "read container time": "82ms", 
+            "read time": "1287ms", 
+            "write lock time": "8404ms", 
+            "write time": "11339ms"
+        }
+    }, 
+    "content storage": {
+        "chunker": "60015ms", 
+        "content store": "188,117ms", 
+        "fingerprinting": "8902ms"
+    }, 
+    "filter chain": {
+        "chunk index filter": "91984ms"
+    }, 
+    "gc": null, 
+    "log": {
+        "commit time": "292ms", 
+        "log data": {
+            "index": "4ms"
+        }, 
+        "replay time": "286ms"
+    }
+}</code></pre>

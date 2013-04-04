@@ -1,0 +1,66 @@
+h1. Raw SCST
+
+h2. Groups
+
+ * @echo "add disk1 0" > /proc/scsi_tgt/groups/Default/devices@ 
+Adds a virtual device (scst_user, vdisk, ...) to the group Default as LUN 0
+
+h2. vdisk
+ * @modprobe scst@
+ * @modprobe scst_vdisk@
+Add needed modules
+
+ * @echo "open disk1 /mnt/storage/vdisk 512" > /proc/scsi_tgt/vdisk/vdisk@
+Create a new vdisk device using the pre-created file /mnt/storage/vdisk
+
+* @cat /proc/scsi_tgt/vdisk/vdisk@
+Show all current disks
+
+* @echo "close disk1" > /proc/scsi_tgt/vdisk/vdisk@
+Closes the disk
+
+
+
+h2. File-IO target
+
+* @/usr/bin/fileio_tgt -m none file1 /mnt/storage/disk@
+Starts a file io target names file1 using the pre-created file /mnt/storage/disk. fileio_tgt is the scst_user example application of the SCST project. The tool is not installed by default on the firmware image.
+
+h2. iSCSI
+
+* @iscsi-scst-adm --op new --tid=1--params Name=iqn.XYZ@
+Creates a new iSCSI target with the name iqn.XYZ. If a volume is in the security group Default or in the group Default_iqn.XYZ an iSCSI initiator could connect to the volume.
+
+h2. LUN Masking
+
+* @echo "add disk1" > /proc/scsi_tgt/groups/Default/devices@
+
+
+h2. And now - raw iscsi - vdisk - for dummies
+
+h3. On the server
+* @modprobe scst_vdisk@
+* @dd if=/dev/zero of=/path/to/vdisk/file.img bs=1M count=1024@
+* @echo "open disk1 /path/to/vdisk/file.img 512" > /proc/scsi_tgt/vdisk/vdisk@
+* @iscsi-scst-adm --op new --tid=1 --params Name=iqn.vdisk@ 
+or --tid=2
+* @echo "add disk1 0" > /proc/scsi_tgt/groups/Default/devices@
+
+h3. On the client
+
+* @iscsiadm -m discovery -t sendtargets -p <ip of server>@
+Returns the target
+* @iscsiadm --mode node --targetname <target of prev result> --portal <ip of server> --login@
+* @fdisk /dev/sd<new device>@
+* @mke2fs -j /dev/sd<device><partition>@
+* @mount -t ext3 ....@
+* use it.
+* @umount@
+* @iscsiadm --mode node --targetname <target of prev result> --portal <ip of server> -u@
+
+h3 On the server (this part is untested yet)
+
+* @echo "del disk1" > /proc/scsi_tgt/groups/Default/devices@
+* @iscsi-scst-adm --op delete --tid="1"@
+* @echo "close disk1" > /proc/scsi_tgt/vdisk/vdisk@
+* @rm /path/to/vdisk/file.img@

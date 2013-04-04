@@ -1,0 +1,54 @@
+dedupv1 contains a runtime monitoring system to allow the administrators to inspect certain aspects of the system.
+All monitoring components can be accessed via:
+<code>
+    $DEDUPV1_ROOT/bin/dedupv1_mon [--port=<port>] <monitor> [<option-name>=<option>]*
+ </code>
+
+dedupv1_mon must be called from the root user on the local machine. 
+
+At least the following monitors are usually active by default:
+
+ * monitor - Gives a list of all installed monitors
+ * stats - General statistics about the system incl. amount of stored and deduplicated data
+ * status - Current status of the system, e.g. ok or shutting down
+ * profile - Profiling information
+ * config - Prints out the current configuration of the system
+
+Besides the monitoring system, the dedupv1 system writes log files. By default, the log file is written
+ to /opt/dedupv1/var/log/dedupv1/. The log settings can be changed in the log settings file /opt/dedupv1/etc/dedupv1/logging.xml.
+
+h2. Monitor format
+
+ * JSON
+ * Number values should be integer or floating point numbers. An exception are numbers that can be bigger than  2^63 - 1 because PHP doesn't handle unsigned integers.
+ * Number fields have not type prefix as (MB, B/s, ms, ...)
+ * Floating point numbers are in decimal format and not in scientific format
+
+h2. Monitor list
+
+ * [[Config Monitor]] Gives back the configuration as it should be in the configuration file
+ * [[Container GC Monitor]]
+ * [[Error Monitor]]
+ * [[Fault Inject Monitor]] This Monitor is only available if compiled as debug (not release). Using it the System Tests can place special fault-points to trigger failures, so we can test that no data is lost if a machine is powerded of at this places.
+ * [[Flush Monitor]]
+ * [[GC Monitor]]
+ * [[Group Monitor]]
+ * [[Idle Monitor]]
+ * [[Inspect Monitor]]
+ * [[Lock Monitor]]
+ * [[Log Monitor]]
+ * [[Logging Monitor]]
+ * [[Monitor Monitor]] Lists all available Monitors
+ * [[Profile Monitor]]
+ * [[Session Monitor]]
+ * [[Stats Monitor]]
+ * [[Status Monitor]]
+ * [[Target Monitor]]
+ * [[Trace Monitor]]
+ * [[User Monitor]]
+ * [[Version Monitor]]
+ * [[Volume Monitor]]
+
+h2. FAQ
+
+More Informations are available in the [[Monitor-Problem-Solving-FAQ]]

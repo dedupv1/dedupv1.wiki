@@ -1,0 +1,32 @@
+h1. Per Volume Filter Chain Configuration
+
+h2. Configuration
+
+The filter configuration is done as usual in the configuration file.
+
+Filters are activates or deactivates per volume (or using a default activation set). Only configured filters can be activated. E.g. it is not possible to activate the bytecompare filter it is has not been configured before. A filter can be deactivated by default with filter.enabled=false. This is recommended e.g. for the bytecompare filter. This approach also means that a volume can only activate or deactivate a filter, but not use a different configured filter.
+
+h2. Preconfigured Volumes
+
+TODO
+
+h2. Dynamic Volumes
+
+A simple example:
+
+@bin/dedupv1_volumes attach id=3 device-name=Backup1 logical-size=500G target=iqn.2005-03.org.example:backup:special:1 filter=block-index-filter filter=chunk-index-filter"@
+
+Activates the block index and the chunk index filter.
+
+h1. Per Volume Chunking Configuration
+
+h2. Preconfigured Volumes
+
+TODO
+
+h2. Dynamic Volumes
+
+A simple example:
+
+@bin/dedupv1_volumes attach id=3 device-name=Backup1 logical-size=500G target=iqn.2005-03.org.example:backup:special:1 chunking=rabin chunking.avg-chunk-size=16K@
+

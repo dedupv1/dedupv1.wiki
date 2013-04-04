@@ -1,0 +1,32 @@
+The dedupv1d contains a logging system to log error messages, warnings and during testing and development debugging statements.
+
+The logging can be configured using the conf/logging.xml in the source tree or at /opt/dedupv1/etc/dedupv1/logging.xml in the installation.
+
+Each event has a logger category e.b. CommandHandler, a logging level (ERROR, WARNING, INFO, DEBUG), and a message. The logger category is usually identical to the class in the source code that triggers the event.
+
+h2. Changing the level filter
+
+For specific logger categories, we can change the logging level by adding this to the logging.xml file
+@<category name="Insert logger category here"><priority value="Insert logging level here" /></category>@
+Here is an example that enabled to tracing of all SCSI requests
+@<category name="CommandHandler"><priority value="DEBUG" /></category>@
+
+h2. Development
+
+The first step is to include the file common/logging.h into the file and define a logger category using the LOGGER marco as shown here:
+@LOGGER("Insert Category name here");@ macro.
+
+Now you can use the macros ERROR, WARNING, INFO, DEBUG, and TRACE. The messages are C++ streams. Here is an example from the DedupSystem class:
+@        DEBUG("Dedup Read offset " << request_offset << ", size " << size);@
+
+h3. Check macros
+
+You can also use the CHECK macros. 
+
+* @CHECK(assertion, error message)@
+If the evaluation of the first parameter results in a false value, an ERROR with the error message in the second parameter is logged (the message is only evaluated in this case), and the method is left using "return false;". Here is an example:
+@CHECK(this->system_lock.ReleaseLock(), "Cannot release system lock");@
+
+* @CHECK_RETURN(assertion, return value, error message)@
+If the evaluation of the first parameter results in a false value, an ERROR with the error message in the third parameter is logged (the message is only evaluated in this case), and the method is left returning the second parameter. Here is an example:
+@CHECK(this->system_lock.ReleaseLock(), LOG_READ_ERROR, "Cannot release system lock");@

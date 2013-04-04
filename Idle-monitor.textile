@@ -1,0 +1,11 @@
+The <code>idle</code> monitor reports, if the system is idle or if it is busy.
+This state is used by various background systems as the garbage collection to decide when to perform expensive operations:
+<pre><code>{
+    "state": "idle"
+}</code></pre>
+or
+<pre><code>{
+    "state": "busy"
+}</code></pre>
+
+Using the special monitor call <code>force-idle=true</code> the change of the idle state into the idle state is forced. Usually, the system changed to the idle state if no request has been issued for 5 minutes.

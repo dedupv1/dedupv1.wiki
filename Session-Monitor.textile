@@ -1,0 +1,19 @@
+The monitor <code>session</code> returns informations about the connected (iSCSI) initiators. Such a connection is called a session. This term is used by SCST and dedupv1d. The SCST calls such a connection a Nexus.
+
+The monitor call has no parameter:
+
+pre. {
+    "0": {
+        "name": "volume", 
+        "session": [
+		{
+            	"initiator name": "scstlclhst0:0",
+                "session id": "1237189237129832",
+            	"LUN": "0"
+            	"target name": "scstlcltgt0"
+        	}
+	]
+    }
+}
+
+The sessions are grouped by volumes as a list. Each session has the information about the initiator name, the target name, and the logical unit number (LUN).

@@ -1,0 +1,20 @@
+Download latest RPyC zip-package from <code>http://sourceforge.net/projects/rpyc/files/main/</code>. Copy archive to machine and execute containing setup.py <code>python setup.py install</code>.
+
+*Windows*
+Create <code>rpyc_classic.bat</code> with following content:
+<pre><code>
+@echo off
+C:\Python27\python.exe c:\Python27\Lib\site-packages\rpyc\scripts\rpyc_classic.py
+</code></pre>
+
+Run RPyC server as Windows service:
+<pre><code>
+schtasks /create /ru "NT AUTHORITY\SYSTEM" /sc ONSTART /tn rpyc /tr "C:\Python27\Lib\site-packages\rpyc\rpyc_classic.bat"
+</code></pre>
+  
+  
+*Ubuntu*
+Add following line to <code>/etc/rc.local</code> in order to run RPyC server on startup:
+<pre><code>
+screen -dmS rpyc python /usr/local/bin/rpyc_classic.py
+</code></pre>

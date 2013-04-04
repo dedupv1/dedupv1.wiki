@@ -1,0 +1,9 @@
+The operations log is the central component to ensure that the system can recover into a consistent state (similar to a file system journal) and the move the expensive SSD update operations out of the critical path of the system.
+
+<pre><code>{
+    "last message": null, # last error message of the monitor
+    "open events": "632", # number of log entries that are not processed right now
+    "state": "Paused" # state of the log replay
+}</code></pre>
+
+Usually, the event log is replayed during idle items. Using the monitor call <code>state=resume</code> the replay can forced to start. With the call <code>state=pause</code> the replay can be stopped.

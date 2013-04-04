@@ -1,0 +1,5 @@
+h1. Glossar
+
+ * Log: Operations log
+ * Lock:
+ * Logging: Error logging

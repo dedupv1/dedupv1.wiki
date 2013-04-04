@@ -1,0 +1,59 @@
+h2. Guidelines
+
+Deduplication software is often more complex than other storage software. Additionally, a storage system protects the one of the most valued asset of companies: Their data. 
+
+The quality of the software, especially with regards to data loss problems, should not be traded against other goals. All developers make mistakes so testing, code review, and testing are important. Testing should take place on various levels: Unit, Integration, and System.
+
+h2. Perquisites
+
+ * Understand the design, tradeoffs, and limitations of the dedupv1 system as good as possible. The best way is to read the "Technical Report":https://github.com/dmeister/dedupv1/blob/master/docs/dedupv1-tr-042010.pdf.
+ * Know C++. However, we use only a very limited subset of C++ as described in the code style document.
+ * Know concurrent programming techniques as mutexes, semaphores, conditions, barriers, atomic operations.
+
+h2. Code Style
+
+The code style is oriented on the "Google C++ Code Style":http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml, but it is adapted for the dedupv1 project.
+
+Some important points are:
+
+ * Avoid non constant references as parameters. Use pointers to denote out-parameters. Non constant references
+   are allowed in other situations, e.g. as return values for containers
+ * Avoid exceptions, use the CHECK macros
+ * Only simple assignments should be done in constructors. Provide an additional
+   Init method for initialization that can fail.
+ * If an deconstruction of an object can fail, provide an Close method instead of
+   overwriting the destructor. At the end of an Close call (successful or failed), the
+   memory of the object should be freed.
+ * Use of ScopedLock and a ScopedPtr is encouraged.
+ * CHECK_GOTO is discouraged, but difficult to avoid in certain situations.
+ * For atomic operations: Favor fetch_and_increment over ++ as the first better documents the purpose of using an atomic operation
+ * Avoid "using"s in header files
+ * Use "int* p" instead of "int *p". As the pointer marker is part of the type not part of the variable name.
+
+h2. Testing
+
+ * see [[Testing]]
+
+h2. Review
+
+ * Every piece of code (commit, branch, fork) that should be merged with the master tree should be reviewed.
+ * The code by Dirk is an exception. That code should be reviewed, but it is not necessary. This exception should be removed as fast as possible, but this depends on the experience and the existence of other core developers.
+ * Use the commit comment functionality of github if possible. 
+
+h2. Great literature and books
+
+h3. Essential 
+ * Stevens, Rado: Advanced Programming in the UNIX Environment
+ * Maguire: Writing Solid Code
+ * Scott Meyer: Effective C++
+ * McConnell: Code Complete
+ * "GTest Primer":http://code.google.com/p/googletest/wiki/GoogleTestPrimer
+ * "GTest Advanced Guide":http://code.google.com/p/googletest/wiki/GoogleTestAdvancedGuide
+
+h3. Interesting, but a lesser degree
+ * Schmidt, Stal, Rohnert, Buschmann: Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects 
+ * Andrew Tanenbaum: Modern operating systems, Prentice Hall International
+ * Goetz et al. : Java Concurrency in Practice
+ * "GMock for Dummies":http://code.google.com/p/googlemock/wiki/ForDummies
+ * "Protocol Buffers: Developer's Guide":http://code.google.com/intl/de-DE/apis/protocolbuffers/docs/overview.html
+* Gregory R. Andrews: Foundations of Multithreaded, Parallel, and Distributed Programming

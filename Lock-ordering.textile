@@ -1,0 +1,3 @@
+h1. Lock ordering
+
+ * Read cache lock -> Container lock: See ContainerStorage::ReadContainerWithCache
