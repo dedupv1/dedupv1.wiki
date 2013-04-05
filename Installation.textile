@@ -46,7 +46,7 @@ For more information about the custom patches and SCST in general, see:
     * thirdpary/iscsi-scst-1.0.1/README
     * http://scst.sourceforge.net/
 
-An outdated description for kernel 2.6.36 is also available [Howto compile and patch Linux 2.6.35].
+An outdated description for kernel 2.6.36 is also available [[Howto compile and patch Linux 2.6.35]].
 
 h2.  Install libraries 
 
