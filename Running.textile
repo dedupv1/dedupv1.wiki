@@ -1,8 +1,11 @@
+The files to run the dedup are placed in $DEDUPV1_ROOT/bin. In the default configuration $DEDUPV1_ROOT is @/opt/dedupv1@.
+
 Here is a short description of all commands used for run and administrate a dedupv1 system.
 
- * <code> $DEDUPV1_ROOT/bin/dedupv1_adm start [--config=<configfile>] </code>
+ * <code> $DEDUPV1_ROOT/bin/dedupv1_adm start [--config=<configfile>] [--create] </code>
    Starts the dedupv1 daemon with the given configuration. The configuration file must have an absolute path.
    If no configuration file is given, the default configuration $DEDUPV1_ROOT/etc/var/dedupv1/dedupv1.conf is used. Setting a symboling link of the used configuration to dedupv1.conf is the prevented way to configure the system. When the call finished, the daemon is started and the volumes are registered at the SCST SCSI system.
+The first time you start dedup you have to tell dedupv1d to create the files for the indices, storage and anything else.
 
  * <code> $DEDUPV1_ROOT/bin/dedupv1_adm stop </code>
    Stops the dedupv1 daemon and unregisters the volumes at the SCST SCSI system.
@@ -20,3 +23,4 @@ Here is a short description of all commands used for run and administrate a dedu
  * <code> $DEDUPV1_ROOT/bin/dedupv1_volumes [--port=<port>] show </code>
    Shows the currently attaches volumes
  
+If you call any of the commands without arguments, you will get a description and a list of the arguments.
