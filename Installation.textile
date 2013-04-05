@@ -28,6 +28,12 @@ If you have the rigth credentials get it using git:
 
 bc.    git clone git@github.com:dedupv1/dedupv1.git
 
+Without credentials you can get it with the following command:
+
+bc.    git clone git://github.com/dedupv1/dedupv1.git
+
+The only disadvantage is, you can not push back changes.
+
 h2.  Install SCST kernel patches
 
 The SCST system is the connection to the SCSI layer of Linux. It is developed independently from the dedupv1 system and should run on
