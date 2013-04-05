@@ -110,3 +110,5 @@ bc. sudo scripts/fix_dedupv1_perm.sh
 To run the dedupv1d it still needs a [[Configuration]]. For the beginning we will just use a default config:
 
 bc.    cp /opt/dedupv1/etc/dedupv1/dedupv1_default.conf cp /opt/dedupv1/etc/dedupv1/dedupv1.conf
+
+Now you can proceed [[Running]] the dedup.
