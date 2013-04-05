@@ -36,16 +36,17 @@ The only disadvantage is, you can not push back changes.
 
 h2.  Install SCST kernel patches
 
-The SCST system is the connection to the SCSI layer of Linux. It is developed independently from the dedupv1 system and should run on
-every modern kernel without problems. Currently, we have only tested the 2.6.35 Linux kernel.
+The SCST system is the connection to the SCSI layer of Linux. It is developed independently from the dedupv1 system and should run on every modern kernel without problems. Currently, we have only tested the 3.5.0 Linux kernel.
 
-For a better performance, the SCST has developed several patches for the Linux kernel that should be applied.
+For a better performance, the SCST has developed several patches for the Linux kernel that should be applied. The dedupv1d and the iSCSI integration will also run without this patches, but slower.
 
 For more information about the custom patches and SCST in general, see:
 
     * thirdparty/scst-1.0.1/README
     * thirdpary/iscsi-scst-1.0.1/README
     * http://scst.sourceforge.net/
+
+An outdated description for kernel 2.6.36 is also available [Howto compile and patch Linux 2.6.35].
 
 h2.  Install libraries 
 
