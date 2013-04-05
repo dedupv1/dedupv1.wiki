@@ -106,3 +106,7 @@ bc.     scons
 Now you need to set up all rights, so that the installation belongs the user as which the dedupv1d shall run. If you are using the default user, than you can use a script inside the source:
 
 bc. sudo scripts/fix_dedupv1_perm.sh
+
+To run the dedupv1d it still needs a [[Configuration]]. For the beginning we will just use a default config:
+
+bc.    cp /opt/dedupv1/etc/dedupv1/dedupv1_default.conf cp /opt/dedupv1/etc/dedupv1/dedupv1.conf
