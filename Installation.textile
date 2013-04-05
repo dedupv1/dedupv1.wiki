@@ -1,7 +1,7 @@
 h1. Installation
 
-Installing the dedupv1 system is straightforward if the supported Ubuntu 9.04 or Ubuntu 10.04 server operating system environment is used.
-However, installing the system, all its components and thirdparty library takes it some time.
+Installing the dedupv1 system is straightforward if the supported Ubuntu 12.04 or Ubuntu 12.10 operating system environment is used.
+However, installing the system, all its components and thirdparty library takes some time.
 
 h2.  Prerequisites
 
