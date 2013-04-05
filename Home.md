@@ -1,5 +1,7 @@
 Short overview over some pages. To get a full list of the existing pages goto [[_pages]].
 
+If you are new to the project and just want to try dedup, [[Installation]] is a good starting point, followed by [[Running]] and [[Using dedupv1 Volumes over iSCSI]].
+
 # dedupv1d
 ## Development related documents
 
