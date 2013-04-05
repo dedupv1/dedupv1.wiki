@@ -70,7 +70,7 @@ are distributed under the same license as the patched library. See the licenses 
 All thirdparty library can be found in the thirdparty directory. There is also an script file to install everything for you
 in the standard installation directory /opt/dedupv1.
 
-@install-libs.py --module=test@ installs everything to /opt/dedupv1.
+@install-libs.py --module=test@ installs everything to /opt/dedupv1. The module test installs everything to run dedupv1d and to run the different tests (unit and system). The module release installs everything you need to run dedupv1d without the libs for testing.
 
 h2.  Install dedupv1d
 
