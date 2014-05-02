@@ -57,7 +57,7 @@ bc.    adduser dedupv1d --disabled-password
     adduser dedupv1d dedupv1
     adduser john dedupv1
 
-Naxt you need the directorys, where the dedupv1d will store the indices and the data. The default configuration will use the directories @/mnt/storage1@ and @/mnt/ssd1@. If you want to mount disks therefore, the articel [[Device setup]] will help how to build the partitions and filesystems. For now we will just create two directories. Additionally we create @/opt/dedupv1@ where the installation, config files and the log will be stored.
+Next you need the directorys, where the dedupv1d will store the indices and the data. The default configuration will use the directories @/mnt/storage1@ and @/mnt/ssd1@. If you want to mount disks therefore, the articel [[Device setup]] will help how to build the partitions and filesystems. For now we will just create two directories. Additionally we create @/opt/dedupv1@ where the installation, config files and the log will be stored.
 
 bc.    mdir /mnt/ssd1
     mkdir /mnt/storage1
