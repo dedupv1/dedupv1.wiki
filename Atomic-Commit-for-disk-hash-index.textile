@@ -2,8 +2,7 @@ h2. A simple transaction system for the disk-based hash index.
 
 The disk-based hash index is a standard disk-based hash index with pages.
 
-A transaction system is necessary because sector writes seem not atomic in general. See the
-discussion in "Crash-only software: More than meets the eye" on LWN for details (http://lwn.net/Articles/191059/).
+A transaction system is necessary because sector writes seem not atomic in general. See the discussion in "Crash-only software: More than meets the eye" on LWN for details (http://lwn.net/Articles/191059/).
 Because a pages is shared by multiple keys a write by a single key might destroy the data integrity.
 A deduplication system cannot rely on a backup system, well, because we are the backup system. We are often the last line of defense.
 
